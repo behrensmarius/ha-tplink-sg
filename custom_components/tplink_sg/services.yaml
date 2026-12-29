@@ -1,0 +1,44 @@
+set_port_vlan:
+  fields:
+    device_id: &device
+      required: true
+      selector:
+        device:
+          integration: tplink_sg
+    port:
+      required: true
+      selector: &port
+        number:
+          min: 1
+          max: 52
+          mode: box
+    untagged_vlan:
+      required: true
+      selector: &vlan
+        number:
+          min: 1
+          max: 4094
+          mode: box
+    tagged_vlans:
+      selector:
+        text:
+          multiple: true
+create_vlan:
+  fields:
+    device_id: *device
+    vlan_id:
+      required: true
+      selector: *vlan
+    name:
+      selector:
+        text:
+    tagged_ports:
+      selector:
+        text:
+          multiple: true
+delete_vlan:
+  fields:
+    device_id: *device
+    vlan_id:
+      required: true
+      selector: *vlan

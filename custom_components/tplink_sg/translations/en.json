@@ -1,0 +1,197 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "Address",
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Address",
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "description": "The switch rejected the login.",
+        "data": {
+          "username": "User name",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The switch cannot be reached or answers unexpectedly.",
+      "invalid_auth": "User name or password is wrong."
+    },
+    "abort": {
+      "already_configured": "This switch is already set up.",
+      "reauth_successful": "The login was updated.",
+      "reconfigure_successful": "The settings were updated.",
+      "wrong_device": "Another switch answers at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "link": {
+        "name": "Port {port} link"
+      }
+    },
+    "sensor": {
+      "speed": {
+        "name": "Port {port} speed"
+      },
+      "rx_rate": {
+        "name": "Port {port} receiving"
+      },
+      "tx_rate": {
+        "name": "Port {port} sending"
+      },
+      "rx_bytes": {
+        "name": "Port {port} received total"
+      },
+      "tx_bytes": {
+        "name": "Port {port} sent total"
+      },
+      "rx_packets": {
+        "name": "Port {port} received packets",
+        "unit_of_measurement": "packets"
+      },
+      "tx_packets": {
+        "name": "Port {port} sent packets",
+        "unit_of_measurement": "packets"
+      },
+      "poe_power": {
+        "name": "Port {port} PoE power"
+      },
+      "module_temperature": {
+        "name": "Port {port} module temperature"
+      },
+      "total_poe_power": {
+        "name": "Total PoE power"
+      },
+      "cpu": {
+        "name": "CPU usage"
+      },
+      "memory": {
+        "name": "Memory usage"
+      },
+      "last_restart": {
+        "name": "Last restart"
+      }
+    },
+    "select": {
+      "untagged_vlan": {
+        "name": "Port {port} VLAN"
+      }
+    },
+    "switch": {
+      "poe": {
+        "name": "Port {port} PoE"
+      }
+    },
+    "button": {
+      "save": {
+        "name": "Save configuration"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "The switch is not set up or not loaded."
+    },
+    "vlan_disabled": {
+      "message": "802.1Q VLANs are switched off on the switch."
+    },
+    "unknown_port": {
+      "message": "There is no port {port}."
+    },
+    "unknown_vlan": {
+      "message": "VLAN {vlan} does not exist or cannot be deleted."
+    },
+    "port_needed": {
+      "message": "This switch creates a VLAN only with at least one tagged port."
+    },
+    "vlan_exists": {
+      "message": "VLAN {vlan} already exists."
+    },
+    "vlan_in_use": {
+      "message": "VLAN {vlan} is still used by port {ports}."
+    },
+    "write_failed": {
+      "message": "The switch did not take over the change: {error}"
+    }
+  },
+  "services": {
+    "set_port_vlan": {
+      "name": "Set port VLANs",
+      "description": "Sets the untagged VLAN and the tagged VLANs of a port. Existing tagged VLANs that are not listed are removed.",
+      "fields": {
+        "device_id": {
+          "name": "Switch",
+          "description": "The switch to change."
+        },
+        "port": {
+          "name": "Port",
+          "description": "Number of the port."
+        },
+        "untagged_vlan": {
+          "name": "Untagged VLAN",
+          "description": "VLAN for devices that do not tag."
+        },
+        "tagged_vlans": {
+          "name": "Tagged VLANs",
+          "description": "Further VLANs, for example for an access point. Leave empty for none."
+        }
+      }
+    },
+    "create_vlan": {
+      "name": "Create VLAN",
+      "description": "Creates a VLAN. This switch needs at least one port for it.",
+      "fields": {
+        "device_id": {
+          "name": "Switch",
+          "description": "The switch to change."
+        },
+        "vlan_id": {
+          "name": "VLAN ID",
+          "description": "Number of the VLAN."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the VLAN."
+        },
+        "tagged_ports": {
+          "name": "Tagged ports",
+          "description": "Ports that get the new VLAN tagged."
+        }
+      }
+    },
+    "delete_vlan": {
+      "name": "Delete VLAN",
+      "description": "Deletes a VLAN that is not untagged on any port. Tagged ports lose it.",
+      "fields": {
+        "device_id": {
+          "name": "Switch",
+          "description": "The switch to change."
+        },
+        "vlan_id": {
+          "name": "VLAN ID",
+          "description": "Number of the VLAN."
+        }
+      }
+    }
+  }
+}
