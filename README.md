@@ -15,7 +15,9 @@ Entwickelt für TL-SG108PE 5.0 mit Firmware 1.0.1 Build 20260330. Andere Modelle
 
 ## Installation
 
-1. Dieses Repository in HACS als benutzerdefiniertes Repository vom Typ Integration hinzufügen und installieren.
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=behrensmarius&repository=ha-tplink-sg&category=integration)
+
+1. Auf den Button klicken, die eigene Home-Assistant-Adresse bestätigen und die Integration in HACS herunterladen. Ohne Button: `https://github.com/behrensmarius/ha-tplink-sg` in HACS als benutzerdefiniertes Repository vom Typ Integration hinzufügen.
 2. Home Assistant neu starten.
 3. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach „TP-Link Easy Smart VLAN“ suchen, Adresse und Anmeldung des Switches eintragen.
 
